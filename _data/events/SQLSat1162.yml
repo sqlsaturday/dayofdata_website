@@ -79,7 +79,12 @@ sponsors:
     type: Silver Sponsor
     image: /assets/img/logos/silver/oreilly_silver.png
     width: 249
-    height: 174
+  - link: https://www.red-gate.com/
+    type: Silver Sponsor
+    image: /assets/img/logos/RedGate_platinum.jpg
+    width: 882
+    height: 235
+    
 
 join:
 

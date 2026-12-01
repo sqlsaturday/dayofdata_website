@@ -19,7 +19,7 @@ eventlocation: |
 eventlocationurl: 
 
 officialwebsite: 
-registrationurl: https://luma.com/event/manage/evt-9VY3MxYAyndzyIU
+registrationurl: https://luma.com/dderb4rd
 capacity: 100
 googlemapurl: 
 
@@ -35,7 +35,7 @@ speakertext: The call for speakers is open until 5 Dec 2026.
 speakerlisturl: 
 callforspeakersurl: https://sessionize.com/dayofdatalima2026/
 callforspeakers:  true
-callforspeakersenddate: 2026-15-05
+callforspeakersenddate: 2026-12-05
 
 organizers:
   - name: "Juan Rafael"
@@ -68,8 +68,8 @@ sponsors:
 
 sponsorplan:
     <h1><a name="sponsorship">Sponsorship Plan</a></h1>
-    <p>Day of Data Lima 2026 (formerly SQL Saturday Lima) It will take place at the offices of Microsoft Peru on Dec 19, 2026.</p>
-    <p>This year we will have a hybrid event with live sessions and virtual sessions.</p>
+    <p>Day of Data Lima 2026 (formerly SQL Saturday Lima) It will take place on Dec 19, 2026.</p>
+    <p>This year we will have a hybrid event with live sessions.</p>
     <h2>Sponsorship Levels</h2>
     <p>All sponsors will be listed on our SQLSaturday event page and announced to attendees during the event. All sponsorship fees must be paid in advance of the event. Attendees receive a raffle ticket for each sponsor at the Brand Builder or higher level, we encourage sponsors to bring one or more prizes valued at at least $100.</p>
     <ul>

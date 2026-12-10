@@ -1728,7 +1728,8 @@
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic|Open+Sans:400,600,700,800">' +
         '<link rel="stylesheet" href="' + origin + '/assets/css/bootstrap-social.css">' +
         '<link rel="stylesheet" href="' + origin + '/assets/css/beautifuljekyll.css">' +
-        '<style>body{padding-top:0}.intro-header{margin-top:1rem}</style></head><body>' +
+        /* the preview has no site menu bar, so sticky menus pin to the very top */
+        '<style>body{padding-top:0}.intro-header{margin-top:1rem}html .dod{--dod-stick:0px !important}</style></head><body>' +
         absolutize(html) + '</body></html>';
       /* Always draw into a brand-new frame. Chrome leaves a sandboxed frame blank when its
          contents are replaced after the Preview tab was hidden and shown again. */

@@ -147,11 +147,8 @@ sponsorpaymenturl: https://www.zeffy.com/embed/ticketing/day-of-data-jacksonvill
 preconregistrationtype: zeffy
 preconregistrationurl: https://www.zeffy.com/embed/ticketing/day-of-data-jacksonville-2027-workshops
 precondescription1: |
-    <b>Early Bird Pricing:</b> $199 (available until Feb 1)<div><b>Regular:</b> $225</div>
-    <div><br>
-    <div><b>Summary:</b> Build production-ready AI applications and agents with Azure SQL Database using RAG, vector and hybrid search, embeddings, and secure retrieval patterns.</div>
-    <div><br>
-    </div>
+    <b>Early Bird Pricing:</b> $199 (available until Feb 1)<div><b>Regular:</b> $225<br><br>
+    <div><b>Summary:</b> Build production-ready AI applications and agents with Azure SQL Database using RAG, vector and hybrid search, embeddings, and secure retrieval patterns.</div><br>
     <div><b>Description:</b> Learn how to build production-ready AI applications and agents powered by Azure SQL. In this hands-on session, you'll prepare Azure SQL Database as a resilient Retrieval-Augmented Generation (RAG) data source, implement hybrid search that combines vector and relational retrieval techniques, and integrate your retrieval layer with applications and AI agents.</div>
     <div><br>
     </div>
@@ -159,6 +156,12 @@ precondescription1: |
     <div><br>
     </div>
     <div>Leave with practical patterns, hands-on experience, and an understanding you can apply immediately to build reliable, scalable, and secure AI solutions using your existing data, whether your future deployments run in Azure SQL Database, SQL Server 2025, or hybrid environments.</div>
+    <div><br>
+    </div>
+    <div><b>Speaker:</b> <b>David Pless -&nbsp;</b>is a Principal Program Manager in Azure Data at Microsoft, where he focuses on SQL Server on Azure Virtual Machines, performance engineering, storage architecture, and Azure Arc. With nearly three decades of experience in the data platform industry and almost twenty years at Microsoft, David has worked across consulting, support, technical sales, and product engineering roles.</div>
+    <div><br>
+    </div>
+    <div>A Microsoft Certified Master (MCM), David specializes in SQL Server performance tuning, high availability and disaster recovery, Azure SQL, and cloud modernization. He is a frequent speaker at SQL Saturdays, Microsoft events, industry conferences, and user groups, where he shares practical lessons learned from helping customers run and optimize mission-critical SQL Server workloads at scale.</div>
     </div>
 preconname1: "PreCon: Building Reliable AI Apps and Agents with Azure SQL Database"
 preconspeaker1: David Pless
@@ -167,14 +170,18 @@ preconregurl1: https://www.zeffy.com/embed/ticketing/day-of-data-jacksonville-20
 preconname2: Watch Brent Tune Databases with AI
 preconspeaker2: Brent Ozar
 precondescription2: |
-    Watching someone else work, over their shoulder, is a great way to learn new techniques. In this training workshop, Brent Ozar will tackle 3 different performance problems in Azure SQL DB and SQL Server, using 3 different tools: Claude Code, ChatGPT Codex, and Github Copilot. He'll show how to use them in combination with the First Responder Kit stored procedures to assess what's wrong with a database, then take mitigation steps.<div><br>
+    <b>Early Bird Pricing:</b> $199 (available until Feb 1)<div><b>Regular:</b> $225</div>
+    <div>
+    </div>
+    <div><b>Description:</b> Watching someone else work, over their shoulder, is a great way to learn new techniques. In this training workshop, Brent Ozar will tackle 3 different performance problems in Azure SQL DB and SQL Server, using 3 different tools: Claude Code, ChatGPT Codex, and Github Copilot. He'll show how to use them in combination with the First Responder Kit stored procedures to assess what's wrong with a database, then take mitigation steps.<div><br>
     </div>
     <div>This session is all demos, tackling blocking, high CPU usage, and memory churn. The prompts will all be recorded as we go, downloadable after the session, so you can see exactly what Brent typed into the AI, and where things went right and wrong.</div>
     <div><br>
     </div>
     <div>This session is for tech professionals who are responsible for the performance of Azure SQL DB, SQL Server, or Amazon RDS SQL Server. You should be comfortable writing queries and reading query plans, but wildly uncomfortable when it comes to parsing the jargon-heavy output of AIs.<br>
     <br>
-    <b>Speaker: Brent Ozar</b> - I make databases go faster. I love teaching, travel, laughing, and people-watching in my adopted home town of Las Vegas. I've been working with SQL Server for over 2 decades, and I can't wait to share with you what I keep learning to make our jobs easier.</div>
+    <b>Speaker: Brent Ozar</b> <b>-</b> I make databases go faster. I love teaching, travel, laughing, and people-watching in my adopted home town of Las Vegas. I've been working with SQL Server for over 2 decades, and I can't wait to share with you what I keep learning to make our jobs easier.</div>
+    </div>
 preconregurl2: https://www.zeffy.com/en-US/ticketing/day-of-data-jacksonville-2027-workshops
 preconspeakerimageurl2: /assets/img/events/jax/BrentOzar.jpg
 sessionizetype: json

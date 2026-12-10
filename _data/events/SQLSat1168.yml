@@ -35,7 +35,7 @@ googlemapurl: https://www.google.com/maps?q=30.354775,-81.605621&z=18&output=emb
 parkingdesc: |
     Park in the main front lot, then exit at the northwest corner. Follow the Day of Data signs to the Davis College of Business &amp; Technology building.
     <br><br>
-    <img src="https://drive.google.com/file/d/1GlWbLc0g2FVM6Tzt5LARzDNGi9cVWtBB/preview" alt="JU Parking">
+    <img src="/assets/img/events/jax/JUParking.png" alt="JUParking">
 precons: false
 precondetail:
 
@@ -164,4 +164,15 @@ preconname1: "PreCon: Building Reliable AI Apps and Agents with Azure SQL Databa
 preconspeaker1: David Pless
 preconspeakerimageurl1: https://cdn.sessionize.com/image/a51b-200o200o2-GfEBRu8meUGJmPtBySAQAK.jpg
 preconregurl1: https://www.zeffy.com/embed/ticketing/day-of-data-jacksonville-2027-workshops
+preconname2: Watch Brent Tune Databases with AI
+preconspeaker2: Brent Ozar
+precondescription2: |
+    Watching someone else work, over their shoulder, is a great way to learn new techniques. In this training workshop, Brent Ozar will tackle 3 different performance problems in Azure SQL DB and SQL Server, using 3 different tools: Claude Code, ChatGPT Codex, and Github Copilot. He'll show how to use them in combination with the First Responder Kit stored procedures to assess what's wrong with a database, then take mitigation steps.<div><br>
+    </div>
+    <div>This session is all demos, tackling blocking, high CPU usage, and memory churn. The prompts will all be recorded as we go, downloadable after the session, so you can see exactly what Brent typed into the AI, and where things went right and wrong.</div>
+    <div><br>
+    </div>
+    <div>This session is for tech professionals who are responsible for the performance of Azure SQL DB, SQL Server, or Amazon RDS SQL Server. You should be comfortable writing queries and reading query plans, but wildly uncomfortable when it comes to parsing the jargon-heavy output of AIs.</div>
+preconregurl2: https://www.zeffy.com/en-US/ticketing/day-of-data-jacksonville-2027-workshops
+preconspeakerimageurl2: https://cdn.sessionize.com/image/a8e4-400o400o2-97-fa46-4987-9ad0-2e38f3576203.ae42c30e-a9e0-4179-95b8-9fd938a323c2.jpg
 sessionizetype: json

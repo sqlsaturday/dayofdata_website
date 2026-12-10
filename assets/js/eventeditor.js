@@ -1730,10 +1730,19 @@
         '<link rel="stylesheet" href="' + origin + '/assets/css/beautifuljekyll.css">' +
         '<style>body{padding-top:0}.intro-header{margin-top:1rem}</style></head><body>' +
         absolutize(html) + '</body></html>';
-      frame.srcdoc = doc;
+      /* Always draw into a brand-new frame. Chrome leaves a sandboxed frame blank when its
+         contents are replaced after the Preview tab was hidden and shown again. */
+      var oldFrame = $('#dod-ed-frame');
+      var fresh = document.createElement('iframe');
+      fresh.id = 'dod-ed-frame';
+      fresh.className = oldFrame.className;
+      fresh.title = oldFrame.title;
+      fresh.setAttribute('sandbox', oldFrame.getAttribute('sandbox'));
+      fresh.srcdoc = doc;
+      oldFrame.parentNode.replaceChild(fresh, oldFrame);
       var errs = lq.errors.filter(function (e) { return !/Include not available in preview: (comments|social-share)\.html/.test(e); });
       var src = templateSource();
-      msg.textContent = 'Preview of ' + (state.file || 'this file') + ' using the page templates from ' + src.repo + ' @ ' + src.branch + (simDate ? ', as if today were ' + simDate : '') + '. Links and forms work; nothing is saved.' + (errs.length ? ' Template notes: ' + errs.slice(0, 3).join('; ') : '');
+      msg.textContent = 'Preview of ' + (state.file || 'this file') + ' using the page templates from ' + src.repo + ' @ ' + src.branch + (simDate ? ', as if today were ' + simDate : '') + '. Updated ' + new Date().toLocaleTimeString() + '. Links and forms work; nothing is saved.' + (errs.length ? ' Template notes: ' + errs.slice(0, 3).join('; ') : '');
     }).catch(function (e) {
       msg.textContent = 'The preview could not load the page templates: ' + e.message;
       msg.className = 'dod-ed-previewmsg text-danger';

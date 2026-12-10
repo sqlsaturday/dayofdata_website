@@ -172,7 +172,9 @@ precondescription2: |
     <div>This session is all demos, tackling blocking, high CPU usage, and memory churn. The prompts will all be recorded as we go, downloadable after the session, so you can see exactly what Brent typed into the AI, and where things went right and wrong.</div>
     <div><br>
     </div>
-    <div>This session is for tech professionals who are responsible for the performance of Azure SQL DB, SQL Server, or Amazon RDS SQL Server. You should be comfortable writing queries and reading query plans, but wildly uncomfortable when it comes to parsing the jargon-heavy output of AIs.</div>
+    <div>This session is for tech professionals who are responsible for the performance of Azure SQL DB, SQL Server, or Amazon RDS SQL Server. You should be comfortable writing queries and reading query plans, but wildly uncomfortable when it comes to parsing the jargon-heavy output of AIs.<br>
+    <br>
+    <b>Speaker: Brent Ozar</b> - I make databases go faster. I love teaching, travel, laughing, and people-watching in my adopted home town of Las Vegas. I've been working with SQL Server for over 2 decades, and I can't wait to share with you what I keep learning to make our jobs easier.</div>
 preconregurl2: https://www.zeffy.com/en-US/ticketing/day-of-data-jacksonville-2027-workshops
-preconspeakerimageurl2: https://cdn.sessionize.com/image/a8e4-400o400o2-97-fa46-4987-9ad0-2e38f3576203.ae42c30e-a9e0-4179-95b8-9fd938a323c2.jpg
+preconspeakerimageurl2: /assets/img/events/jax/BrentOzar.jpg
 sessionizetype: json

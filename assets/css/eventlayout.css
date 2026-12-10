@@ -217,8 +217,8 @@
 .dod-speaker__sessions ul { margin: 4px 0 0; padding-left: 18px; }
 .dod-speaker__sessions li { margin: 2px 0; }
 
-/* Side rail: no inner scroll bar. A rail taller than the window scrolls with the page instead of sticking. */
-.dod .dod-rail.is-tall { position: static; }
+/* Side rail: no inner scroll bar, and it always stays in view. A rail taller than the window pins by its bottom edge
+   (eventlayout.js sets its top), so the section menu never scrolls out of sight. */
 
 /* Tabs: every section gets a Back to top link */
 .dod.dod--tabs .dod-top { display: inline-block; }

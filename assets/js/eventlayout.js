@@ -9,14 +9,18 @@
   if (!root) { return; }
   root.classList.add('dod-js');
 
-  /* ---- Sticky menus sit right under the site's top bar, whatever height it is; a side rail taller than the window is not sticky ---- */
+  /* ---- Sticky menus sit right under the site's top bar, whatever height it is. A side rail taller than the window pins by its bottom edge, so its menu never scrolls out of view ---- */
   var siteNav = document.querySelector('nav.navbar.fixed-top');
   var rail = root.querySelector('.dod-rail');
   var lastStick = -1;
   function fitSticky() {
     var stick = siteNav ? Math.floor(siteNav.getBoundingClientRect().bottom) : 0;
     if (siteNav && stick !== lastStick) { lastStick = stick; root.style.setProperty('--dod-stick', stick + 'px'); }
-    if (rail) { rail.classList.toggle('is-tall', rail.scrollHeight > window.innerHeight - stick - 32); }
+    if (rail) {
+      var tall = rail.offsetHeight > window.innerHeight - stick - 32;
+      rail.classList.toggle('is-tall', tall);
+      rail.style.top = tall ? (window.innerHeight - rail.offsetHeight - 16) + 'px' : '';
+    }
   }
   fitSticky();
   window.addEventListener('scroll', fitSticky, { passive: true });
@@ -438,6 +442,19 @@
     getJson(row.getAttribute('data-dod-count-url')).then(function (groups) {
       var n = flatSessions(groups).filter(function (s) { return !s.isServiceSession; }).length;
       setCount('sessions', n || '');
+    }).catch(function () {});
+  });
+
+  /* ---- Sessions count once the schedule is posted: the accepted sessions on the schedule, not the submissions ---- */
+  root.querySelectorAll('[data-dod-count-schedule]').forEach(function (row) {
+    getJson(row.getAttribute('data-dod-count-schedule')).then(function (days) {
+      var seen = {};
+      (days || []).forEach(function (day) {
+        (day.timeSlots || []).forEach(function (slot) {
+          (slot.rooms || []).forEach(function (r) { var s = r.session; if (s && !s.isServiceSession) { seen[s.id] = true; } });
+        });
+      });
+      setCount('scheduled', Object.keys(seen).length || '');
     }).catch(function () {});
   });
 

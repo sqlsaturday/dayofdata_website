@@ -63,6 +63,7 @@ social:
   pinterest: 
 
 sponsorscontacturl: 
+# For the classic layout, set darkbackground: true on sponsors whose logos need a dark background.
 sponsors:
   - link: https://www.microsoft.com
     type: Platinum

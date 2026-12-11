@@ -352,7 +352,7 @@ layout: base
           <p align="center">
             <a href="{{ sponsor.link }}" target="_blank" alt="{{ sponsor.alt }}">
             {% if sponsor.image %}
-               <img src="{{ sponsor.image }}" {% if sponsor.height %} height="{{ sponsor.height }}" {% endif %} {% if sponsor.width %} width="{{ sponsor.width }}" {% endif %} {% if sponsor.alt %} alt="{{ sponsor.alt }}" {% endif %} >
+               <img src="{{ sponsor.image }}" {% if sponsor.height %} height="{{ sponsor.height }}" {% endif %} {% if sponsor.width %} width="{{ sponsor.width }}" {% endif %} {% if sponsor.alt %} alt="{{ sponsor.alt }}" {% endif %} {% if sponsor.darkbackground %}style="background-color: #163449; padding: 1rem; box-sizing: content-box; max-width: calc(100% - 2rem);"{% endif %} >
             {% else %}
               {{ sponsor.name }}
             {% endif %}                         

@@ -335,6 +335,7 @@ layout: base
 
       <!-- Sponsors -->
       <div class="container container-lg">
+      {% if pagedata.sponsorsdarkbackground %}<div style="background-color: #163449; color: #fff; padding: 2rem 1rem;">{% endif %}
       <h2 align="center"><A name="sponsor"></A>Please Visit Our Sponsors</h2>
         <!-- Global sponsors -->
         {% assign optglobal = pagedata.optInGlobalSponsor | append: "" | downcase %}
@@ -352,7 +353,7 @@ layout: base
           <p align="center">
             <a href="{{ sponsor.link }}" target="_blank" alt="{{ sponsor.alt }}">
             {% if sponsor.image %}
-               <img src="{{ sponsor.image }}" {% if sponsor.height %} height="{{ sponsor.height }}" {% endif %} {% if sponsor.width %} width="{{ sponsor.width }}" {% endif %} {% if sponsor.alt %} alt="{{ sponsor.alt }}" {% endif %} >
+               <img src="{{ sponsor.image }}" {% if sponsor.height %} height="{{ sponsor.height }}" {% endif %} {% if sponsor.width %} width="{{ sponsor.width }}" {% endif %} {% if sponsor.alt %} alt="{{ sponsor.alt }}" {% endif %} {% if pagedata.sponsorsdarkbackground and sponsor.lightbackground %}style="background-color: #fff; padding: 1rem; box-sizing: content-box; max-width: calc(100% - 2rem);"{% endif %} >
             {% else %}
               {{ sponsor.name }}
             {% endif %}                         
@@ -364,6 +365,7 @@ layout: base
         {% endif %}                         
     </p>
         {% endfor %}
+        {% if pagedata.sponsorsdarkbackground %}</div>{% endif %}
         <p>
            {% if pagedata.sponsorscontacturl %}
              For sponsor information, follow <a href="{{pagedata.sponsorscontacturl}}">this link</a>.

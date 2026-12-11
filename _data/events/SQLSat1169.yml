@@ -21,7 +21,7 @@ description: |
       <li><strong>Friday 16 April - Conference Day:</strong> sessions and conversations with the SQL community.</li>
       <li><strong>Saturday 17 April - Fun Day:</strong> more time together; the activity will be announced later.</li>
     </ul>
-    <p>Tickets are available for individual days or all three days. Food, drinks and activities on the selected days are included. The SeaQL shop is currently in test mode; test orders do not provide admission. See the <a href="https://www.seaql.nl/en/tickets/">ticket information</a> for details.</p>
+    <p>Tickets are available for individual days or all three days. Food, drinks and activities on the selected days are included. See the <a href="https://www.seaql.nl/en/tickets/">ticket information</a> for details.</p>
     <p>Training topics, speakers and the detailed schedule will be announced on the <a href="https://www.seaql.nl/en/programme/">SeaQL programme page</a>.</p>
 
 eventlocation: |
@@ -31,7 +31,7 @@ eventlocation: |
 
 eventlocationurl: https://www.seaql.nl/en/practical/
 officialwebsite: https://www.seaql.nl/
-registrationurl:
+registrationurl: https://www.seaql.nl/en/tickets/
 precons: true
 precondetail: |
   <p>Training Day takes place on Thursday 15 April 2027 at the business centre at Center Parcs Port Zélande. Workshop and trainer details will be announced on the <a href="https://www.seaql.nl/en/programme/">programme page</a>.</p>
@@ -62,12 +62,19 @@ social:
 
 optInGlobalSponsor: false
 sponsorscontacturl: https://www.seaql.nl/en/partners/
+sponsorsdarkbackground: true
 sponsors:
   - link: https://www.twintos.com/
     type: Platinum Sponsor
     image: https://www.seaql.nl/partners/twintos.svg
     alt: Twintos
     width: 280
+  - link: https://www.red-gate.com/
+    type: Gold Sponsor
+    image: https://www.seaql.nl/partners/redgate.svg
+    alt: Redgate Software
+    width: 280
+    lightbackground: true
   - link: https://www.dbwatch.com/
     type: Gold Sponsor
     image: https://www.seaql.nl/partners/dbwatch.png
@@ -78,16 +85,19 @@ sponsors:
     image: https://www.seaql.nl/partners/bull.svg
     alt: Bull
     width: 280
+    lightbackground: true
   - link: https://www.optimadata.nl/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/optimadata.png
     alt: OptimaData
     width: 280
+    lightbackground: true
   - link: https://steadion.be/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/steadion.svg
     alt: STEADION
     width: 280
+    lightbackground: true
   - link: https://masterminds.io/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/masterminds.svg

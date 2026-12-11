@@ -62,47 +62,45 @@ social:
 
 optInGlobalSponsor: false
 sponsorscontacturl: https://www.seaql.nl/en/partners/
-sponsorsdarkbackground: true
 sponsors:
   - link: https://www.twintos.com/
     type: Platinum Sponsor
     image: https://www.seaql.nl/partners/twintos.svg
     alt: Twintos
     width: 280
+    darkbackground: true
   - link: https://www.red-gate.com/
     type: Gold Sponsor
     image: https://www.seaql.nl/partners/redgate.svg
     alt: Redgate Software
     width: 280
-    lightbackground: true
   - link: https://www.dbwatch.com/
     type: Gold Sponsor
     image: https://www.seaql.nl/partners/dbwatch.png
     alt: dbWatch
     width: 280
+    darkbackground: true
   - link: https://www.bull.com/en/
     type: Gold Sponsor
     image: https://www.seaql.nl/partners/bull.svg
     alt: Bull
     width: 280
-    lightbackground: true
   - link: https://www.optimadata.nl/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/optimadata.png
     alt: OptimaData
     width: 280
-    lightbackground: true
   - link: https://steadion.be/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/steadion.svg
     alt: STEADION
     width: 280
-    lightbackground: true
   - link: https://masterminds.io/
     type: Silver Sponsor
     image: https://www.seaql.nl/partners/masterminds.svg
     alt: Masterminds Group
     width: 280
+    darkbackground: true
 
 sponsorplan: |
   <p>Interested in supporting SeaQL 2027? <a href="mailto:contact@seaql.nl">Contact the organizers</a> to discuss partner opportunities.</p>

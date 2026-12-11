@@ -108,6 +108,12 @@
 .dod-ed-startgrid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(260px, 2fr); gap: 1rem; margin-bottom: 0.8rem; }
 @media (max-width: 767px) { .dod-ed-startgrid { grid-template-columns: 1fr; } }
 
+.dod-ed-upload { flex: 0 0 auto; white-space: nowrap; }
+.dod-ed-pendingimgs { list-style: none; padding: 0; margin: 0 0 1rem; }
+.dod-ed-pendingimg { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0.6rem; border: 1px solid var(--ed-line); border-radius: 6px; margin-bottom: 0.4rem; background: #fff; }
+.dod-ed-pendingimg img { height: 2.6rem; max-width: 6rem; object-fit: contain; }
+.dod-ed-pendingimg span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 0.82rem; }
+
 /* Visual HTML editor */
 .dod-ed-html { border: 1px solid #ced4da; border-radius: 0.25rem; background: #fff; }
 .dod-ed-html .dod-ed-input > textarea { border: 0; border-radius: 0 0 0.25rem 0.25rem; }

@@ -200,7 +200,7 @@
   var PRECON_FIELDS = [
     { s: 'preconname', label: 'Title', type: 'text' },
     { s: 'preconspeaker', label: 'Speaker', type: 'text' },
-    { s: 'preconspeakerimageurl', label: 'Speaker photo address', type: 'url', help: 'For two speakers, put both addresses in quotes with a comma between them.' },
+    { s: 'preconspeakerimageurl', label: 'Speaker photo address', type: 'url', upload: 'append', help: 'For two speakers, put both addresses in quotes with a comma between them.' },
     { s: 'precondescription', label: 'Description', type: 'html', rows: 4 },
     { s: 'preconregurl', label: 'Register address', type: 'url' }
   ];
@@ -212,7 +212,7 @@
       if (f.group === 'precon') {
         PRECON_FIELDS.forEach(function (pf) {
           var k = pf.s + f.n;
-          FIELD_BY_KEY[k] = { k: k, label: pf.label, type: pf.type, rows: pf.rows, help: pf.help, section: sec.id };
+          FIELD_BY_KEY[k] = { k: k, label: pf.label, type: pf.type, rows: pf.rows, help: pf.help, upload: pf.upload, section: sec.id };
           KEY_ORDER.push(k);
         });
       } else {
@@ -739,12 +739,25 @@
         thumb.classList.remove('is-broken');
         thumb.src = assetUrl(v);
       };
-      thumb.addEventListener('error', function () { thumb.classList.add('is-broken'); thumb.title = 'This image did not load'; });
+      thumb.addEventListener('error', function () {
+        var alt = branchAssetUrl(input.value.trim());
+        if (alt && thumb.getAttribute('data-tried') !== alt) { thumb.setAttribute('data-tried', alt); thumb.src = alt; return; }
+        thumb.classList.add('is-broken'); thumb.title = 'This image did not load';
+      });
       thumb.addEventListener('load', function () { thumb.title = thumb.naturalWidth + ' x ' + thumb.naturalHeight; });
       input.addEventListener('input', debounce(showThumb, 400));
       showThumb();
       wrap.classList.add('dod-ed-input--image');
       wrap.appendChild(thumb);
+    }
+    if (f.type === 'image' || f.upload) {
+      wrap.appendChild(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary dod-ed-upload', text: 'Upload', title: 'Add a picture from your computer to the site', onclick: function () {
+        pickImage(function (path) {
+          var cur = input.value.trim();
+          input.value = f.upload === 'append' && cur ? cur + ', ' + path : path;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }, function (text) { var m = $('[data-msg-for="' + id + '"]'); if (m && text) { m.textContent = text; m.className = 'dod-ed-msg is-error'; } });
+      } }));
     }
     if (f.type === 'url') {
       var open = el('a', { class: 'dod-ed-open', target: '_blank', rel: 'noopener noreferrer', title: 'Open this address in a new tab', text: 'Open' });
@@ -784,15 +797,13 @@
   /* Google and similar "image" links are often a web page about the image, not the image file. */
   var PAGE_NOT_IMAGE = /^https?:\/\/(?:(?:www|images)\.google\.[a-z.]+\/(?:imgres|search|url|maps)|share\.google\/|images\.app\.goo\.gl\/|photos\.app\.goo\.gl\/|photos\.google\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/|drive\.google\.com\/(?:file|open|drive)|www\.dropbox\.com\/|1drv\.ms\/|onedrive\.live\.com\/)/i;
   var IMAGE_HINT = 'The address has to point straight at the image file. Open the image, right-click it, choose "Copy image address", and use that.';
+  /* Google Drive does not hand out an address that works as an image on another site, so those are refused. */
+  var DRIVE_LINK = /^https?:\/\/(?:drive\.google\.com\/|docs\.google\.com\/|lh\d\.googleusercontent\.com\/d\/)/i;
+  var DRIVE_HINT = 'Google Drive links do not work as images on a web page. Download the picture to your computer, then use Upload to add it to the site.';
   function normalizeImageUrl(u) {
     try {
       var x = new URL(u);
       if (/(^|\.)google\.[a-z.]+$/i.test(x.hostname) && x.pathname === '/imgres' && x.searchParams.get('imgurl')) { return x.searchParams.get('imgurl'); }
-      if (x.hostname === 'drive.google.com') {
-        var m = /^\/file\/d\/([^/]+)/.exec(x.pathname);
-        var id = m ? m[1] : x.searchParams.get('id');
-        if (id) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w1600'; } /* the direct image form of a Drive share link; the file must be shared with anyone who has the link */
-      }
     } catch (e) { /* not a full address */ }
     return u;
   }
@@ -837,10 +848,17 @@
       tb('Image', 'Insert an image', function () {
         var src = window.prompt('Image address (a path such as /assets/img/logos/logo.png, or a full web address)', '');
         if (!src) { return; }
+        if (DRIVE_LINK.test(src.trim())) { say(DRIVE_HINT.replace('use Upload', 'press Upload image')); return; }
         src = normalizeImageUrl(src.trim());
-        visual.focus();
-        document.execCommand('insertHTML', false, '<img src="' + esc(assetUrl(src)) + '" data-dod-src="' + esc(src) + '" alt="">');
-        emit();
+        insertAt(null, '<img src="' + esc(assetUrl(src)) + '" data-dod-src="' + esc(src) + '" alt="">');
+      }),
+      tb('Upload image', 'Add a picture from your computer to the site and insert it', function () {
+        var sel = window.getSelection();
+        var range = sel && sel.rangeCount && visual.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+        pickImage(function (path) {
+          insertAt(range, '<img src="' + esc(assetUrl(path)) + '" data-dod-src="' + esc(path) + '" alt="">');
+          say('');
+        }, say);
       }),
       el('span', { class: 'dod-ed-tbsep' }),
       tb('Clear', 'Clear formatting', function () { cmd('removeFormat'); }),
@@ -869,7 +887,10 @@
     function insertAt(range, html) {
       visual.focus();
       if (range) { var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); }
+      var had = Array.prototype.slice.call(visual.querySelectorAll('img'));
       document.execCommand('insertHTML', false, html);
+      /* the browser copies the text size onto a new picture as a style; take that off again */
+      Array.prototype.forEach.call(visual.querySelectorAll('img[style]'), function (im) { if (had.indexOf(im) < 0) { im.removeAttribute('style'); } });
       emit();
     }
     function linkHtml(u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>'; }
@@ -883,6 +904,7 @@
       /* A pasted web address: show it as the picture if it is one, otherwise as a link. */
       var sel = window.getSelection();
       var range = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      if (DRIVE_LINK.test(one)) { say(DRIVE_HINT.replace('use Upload', 'press Upload image')); return; }
       var src = normalizeImageUrl(one), done = false;
       var probe = new Image();
       var finish = function (isImage) {
@@ -903,7 +925,7 @@
       var orig = im.getAttribute('data-dod-src') || im.getAttribute('src') || '';
       var fixed = normalizeImageUrl(orig);
       if (fixed !== orig && !im.getAttribute('data-dod-tried')) {
-        /* a Google Drive or Google Images page link: switch it to the image itself */
+        /* a Google Images result link: switch it to the image itself */
         im.setAttribute('data-dod-tried', '1');
         im.removeAttribute('data-dod-src');
         im.setAttribute('src', fixed);
@@ -912,7 +934,7 @@
         return;
       }
       im.classList.add('dod-ed-brokenimg');
-      say('An image here did not load. ' + IMAGE_HINT + (/drive\.google\.com|googleusercontent\.com\/d\//.test(orig) ? ' For a Google Drive file, set sharing to "Anyone with the link".' : ''));
+      say(DRIVE_LINK.test(orig) ? 'An image here points at Google Drive. ' + DRIVE_HINT : 'An image here did not load. ' + IMAGE_HINT + ' Or use Upload image to add the picture to the site.');
     }, true);
     visual.addEventListener('click', function (e) { if (e.target.closest('a')) { e.preventDefault(); } });
     box.appendChild(el('div', { class: 'dod-ed-htmlbar' }, [toolbar, switcher]));
@@ -1083,6 +1105,7 @@
     else if (Array.isArray(v) || isObj(v)) { f.type = 'yaml'; }
     else if (typeof v === 'string' && /<[a-z!\/]/i.test(v)) { f.type = 'html'; f.rows = 4; f.code = /<\s*(script|iframe)/i.test(v); }
     else if (typeof v === 'string' && v.indexOf('\n') >= 0) { f.type = 'textarea'; f.rows = 4; }
+    else if (/(image|logo|photo|picture)(url)?$/i.test(k)) { f.type = 'image'; }
     else if (/(url|website|link)$/i.test(k)) { f.type = 'url'; }
     else if (/(html|embed|script)$/i.test(k)) { f.type = 'html'; f.code = true; f.rows = 3; }
     else if (/(desc|description|detail|text|plan)$/i.test(k)) { f.type = 'html'; f.rows = 3; }
@@ -1546,7 +1569,7 @@
       var f = FIELD_BY_KEY[k];
       if (f.type !== 'html' || blankVal(doc[k])) { return; }
       tagProblems(String(doc[k])).forEach(function (p) { add('warn', k, p); });
-      htmlImages(doc[k]).forEach(function (src) { if (PAGE_NOT_IMAGE.test(src)) { add('warn', k, 'An image here points at a web page, not an image file, so it will not show. ' + IMAGE_HINT); } });
+      htmlImages(doc[k]).forEach(function (src) { if (DRIVE_LINK.test(src)) { add('warn', k, 'An image here points at Google Drive, so it will not show for visitors. ' + DRIVE_HINT); } else if (PAGE_NOT_IMAGE.test(src)) { add('warn', k, 'An image here points at a web page, not an image file, so it will not show. ' + IMAGE_HINT); } });
       if (/<script\b/i.test(String(doc[k])) && ['countdownscript', 'eventbriteembed', 'schedulehtml'].indexOf(k) < 0) { add('warn', k, 'This text has a <script> tag. Scripts in descriptions are usually a mistake.'); }
     });
     if (blankVal(doc.eventlocation) && doc.physical === true) { add('warn', 'eventlocation', 'In-person event with no location.'); }
@@ -1558,6 +1581,10 @@
     if (!state.post && state.key) { add('info', 'name', 'There is no event post in _posts for ' + state.key + ', so this data has no page yet.'); }
     if (state.text && docCount(state.text) > 1) { add('warn', 'other', 'This file has more than one YAML document (a second --- line). The site reads only the first one.'); }
     if (!blankVal(doc.redirect) || doc.layout === 'redirect') { add('warn', 'other', 'This looks like a redirect page, not event data. Redirect files belong in the site root, not in _data/events.'); }
+    ['logo'].concat([1, 2, 3].map(function (n) { return 'preconspeakerimageurl' + n; })).forEach(function (k) { if (!blankVal(doc[k]) && String(doc[k]).split(',').some(function (x) { return DRIVE_LINK.test(x.trim()); })) { add('warn', k, DRIVE_HINT); } });
+    (Array.isArray(doc.sponsors) ? doc.sponsors : []).forEach(function (sp, i) { if (isObj(sp) && !blankVal(sp.image) && DRIVE_LINK.test(String(sp.image))) { add('warn', 'sponsors.' + i + '.image', 'Sponsor ' + (i + 1) + ': ' + DRIVE_HINT); } });
+    var waiting = referencedPending();
+    if (waiting.length) { add('info', 'other', waiting.length + (waiting.length === 1 ? ' new picture is' : ' new pictures are') + ' waiting to be added to the site with your commit.'); }
     var unknown = Object.keys(doc).filter(function (k) { return !FIELD_BY_KEY[k]; });
     if (unknown.length) { add('info', 'other', 'Kept as is: ' + unknown.join(', ') + '.'); }
     return out;
@@ -1672,8 +1699,154 @@
     }
     return templateCache[id];
   }
+  /* ================= Pictures waiting to be added to the site ================= */
+  /* A picture picked with Upload is kept in this browser until the commit, when it goes to GitHub with the data file. */
+  state.pending = {};
+  var IMG_DB = null;
+  function imgDb() {
+    if (IMG_DB) { return IMG_DB; }
+    IMG_DB = new Promise(function (resolve) {
+      try {
+        var rq = window.indexedDB.open('dodEditor', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('images', { keyPath: 'path' }); };
+        rq.onsuccess = function () { resolve(rq.result); };
+        rq.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+    return IMG_DB;
+  }
+  function imgDbDo(mode, fn) {
+    return imgDb().then(function (db) {
+      if (!db) { return null; }
+      return new Promise(function (resolve) {
+        try { var tx = db.transaction('images', mode); var r = fn(tx.objectStore('images')); tx.oncomplete = function () { resolve(r && r.result); }; tx.onerror = function () { resolve(null); }; }
+        catch (e) { resolve(null); }
+      });
+    });
+  }
+  function pendingLoad() {
+    return imgDbDo('readonly', function (st) { return st.getAll(); }).then(function (rows) {
+      (rows || []).forEach(function (r) {
+        if (!r || !r.path) { return; }
+        if (r.done && Date.now() - r.done.at > 45 * 86400000) { pendingDrop(r.path); return; }
+        if (!state.pending[r.path]) { state.pending[r.path] = r; }
+      });
+    });
+  }
+  function pendingPut(rec) { state.pending[rec.path] = rec; return imgDbDo('readwrite', function (st) { return st.put(rec); }); }
+  function pendingDrop(path) { delete state.pending[path]; return imgDbDo('readwrite', function (st) { return st.delete(path); }); }
+  /* Pictures the file uses that still have to go to GitHub. With a repo and branch: the ones not yet on that branch. */
+  function referencedPending(repo, branch) {
+    var t = state.text || '';
+    return Object.keys(state.pending).filter(function (p) {
+      var d = state.pending[p].done;
+      if (t.indexOf(p) < 0) { return false; }
+      return repo ? !(d && d.repo === repo && d.branch === branch) : !d;
+    });
+  }
+  /* A committed picture stays in this browser so it keeps showing here until the site has it. */
+  function pendingDone(path, repo, branch) { var r = state.pending[path]; if (r) { r.done = { repo: repo, branch: branch, at: Date.now() }; return pendingPut(r); } }
+  function eventImageDir() { return 'assets/img/events/' + String(state.key || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function cleanFileName(name, ext) {
+    var base = String(name).replace(/\.[^.]*$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'image';
+    return base.slice(0, 60) + '.' + ext;
+  }
+  var IMG_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
+  var IMG_MAX_WIDTH = 1600, IMG_SHRINK_OVER = 1500000, IMG_LIMIT = 4000000;
+  function readDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result)); }; r.onerror = function () { rej(new Error('That file could not be read.')); }; r.readAsDataURL(blob); }); }
+  /* Read a picture, shrink it when it is very large, and keep it ready for the commit. */
+  function prepareImage(file) {
+    var ext = IMG_TYPES[file.type];
+    if (!ext) { return Promise.reject(new Error('Pick a PNG, JPG, WebP, GIF or SVG picture.')); }
+    return readDataUrl(file).then(function (dataUrl) {
+      if (ext === 'gif' || ext === 'svg') { return { dataUrl: dataUrl, ext: ext, size: file.size, note: '' }; }
+      return new Promise(function (resolve, reject) {
+        var im = new Image();
+        im.onerror = function () { reject(new Error('That file does not open as a picture.')); };
+        im.onload = function () {
+          if (im.naturalWidth <= IMG_MAX_WIDTH && file.size <= IMG_SHRINK_OVER) { resolve({ dataUrl: dataUrl, ext: ext, size: file.size, note: '' }); return; }
+          var scale = Math.min(1, IMG_MAX_WIDTH / im.naturalWidth);
+          var c = document.createElement('canvas');
+          c.width = Math.round(im.naturalWidth * scale); c.height = Math.round(im.naturalHeight * scale);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          var out = c.toDataURL(file.type, 0.85);
+          if (out.indexOf('data:' + file.type) !== 0) { out = c.toDataURL('image/png'); ext = 'png'; }
+          var size = Math.round((out.length - out.indexOf(',') - 1) * 0.75);
+          if (size >= file.size && scale === 1) { resolve({ dataUrl: dataUrl, ext: ext, size: file.size, note: '' }); return; }
+          resolve({ dataUrl: out, ext: ext, size: size, note: 'It was large, so it was resized to ' + c.width + ' x ' + c.height + '.' });
+        };
+        im.src = dataUrl;
+      });
+    }).then(function (r) {
+      if (r.size > IMG_LIMIT) { throw new Error('That picture is ' + (r.size / 1048576).toFixed(1) + ' MB. Use one under ' + Math.round(IMG_LIMIT / 1048576) + ' MB.'); }
+      var name = cleanFileName(file.name, r.ext);
+      var rec = { path: '/' + eventImageDir() + '/' + name, name: name, type: r.dataUrl.slice(5, r.dataUrl.indexOf(';')), dataUrl: r.dataUrl, size: r.size, note: r.note, added: Date.now() };
+      return pendingPut(rec).then(function () { return rec; });
+    });
+  }
+  /* Ask for a picture, then hand back the path it will have on the site. */
+  function pickImage(done, say) {
+    if (!state.key) { if (say) { say('Open an event first.'); } return; }
+    var inp = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml', class: 'sr-only dod-ed-filepick' });
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0];
+      inp.remove();
+      if (!file) { return; }
+      prepareImage(file).then(function (rec) {
+        done(rec.path, rec);
+        status(rec.name + ' is ready. It will be added to the site at ' + rec.path + ' when you commit. ' + rec.note);
+        updatePending();
+      }).catch(function (e) { if (say) { say(e.message); } status(e.message, true); });
+    });
+    root.appendChild(inp);
+    inp.click();
+  }
+  /* Where a site picture lives on the branch the file was loaded from, for pictures that are committed but not live yet. */
+  function branchAssetUrl(p) {
+    p = String(p || '').trim();
+    var src = state.source;
+    if (!p || p.charAt(0) !== '/' || p.indexOf('//') === 0 || !src || !src.repo || !src.branch) { return ''; }
+    return CFG.raw + '/' + src.repo + '/' + src.branch.split('/').map(encodeURIComponent).join('/') + encodeURI(p);
+  }
+  function updatePending() {
+    var wrap = $('#dod-ed-pendingwrap'), list = $('#dod-ed-pendingimgs');
+    if (!wrap) { return; }
+    var refs = referencedPending();
+    wrap.hidden = !refs.length;
+    list.innerHTML = '';
+    refs.forEach(function (p) {
+      var r = state.pending[p];
+      list.appendChild(el('li', { class: 'dod-ed-pendingimg' }, [
+        el('img', { src: r.dataUrl, alt: '' }),
+        el('span', {}, [el('code', { text: p }), el('small', { class: 'text-muted', text: ' ' + (r.size / 1024).toFixed(0) + ' KB' })]),
+        el('a', { href: r.dataUrl, download: r.name, class: 'btn btn-sm btn-link', text: 'Save a copy' })
+      ]));
+    });
+    var src = state.source || {};
+    var repo = src.repo || $('#dod-ed-repo').value.trim() || CFG.upstream, branch = src.branch || $('#dod-ed-branch').value.trim() || CFG.upstreamBranch;
+    var link = $('#dod-ed-pendingupload');
+    if (link) { link.href = 'https://github.com/' + repo + '/upload/' + branch.split('/').map(encodeURIComponent).join('/') + '/' + eventImageDir(); }
+  }
+  function uploadPendingImages(repo, branch) {
+    var refs = referencedPending(repo, branch), chain = Promise.resolve();
+    refs.forEach(function (p, i) {
+      chain = chain.then(function () {
+        var r = state.pending[p], path = p.replace(/^\//, ''), b64 = r.dataUrl.slice(r.dataUrl.indexOf(',') + 1);
+        progress('Adding picture ' + (i + 1) + ' of ' + refs.length + ': ' + r.name + '...');
+        return ghFetch('GET', '/repos/' + repo + '/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(branch)).catch(function (e) { if (e.status === 404) { return null; } throw e; }).then(function (cur) {
+          if (cur && cur.content && cur.content.replace(/\s/g, '') === b64) { return null; }
+          var body = { message: 'Add ' + r.name + ' for ' + ((state.doc && state.doc.name) || state.key), content: b64, branch: branch };
+          if (cur && cur.sha) { body.sha = cur.sha; }
+          return ghFetch('PUT', '/repos/' + repo + '/contents/' + encodeURI(path), body);
+        });
+      });
+    });
+    return chain.then(function () { return refs; });
+  }
+
   function assetUrl(p) {
     p = String(p).trim();
+    if (state.pending && state.pending[p]) { return state.pending[p].dataUrl; }
     if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.indexOf('//') === 0) { return p; }
     return CFG.assetOrigin + CFG.baseurl + (p.charAt(0) === '/' ? '' : '/') + p;
   }
@@ -1685,8 +1858,18 @@
   }
   function absolutize(html) {
     var origin = CFG.assetOrigin + CFG.baseurl;
+    Object.keys(state.pending || {}).forEach(function (p) {
+      var d = state.pending[p].dataUrl;
+      html = html.split(origin + p).join(d).split('"' + p + '"').join('"' + d + '"').split("'" + p + "'").join("'" + d + "'");
+    });
     return html.replace(/(\s(?:src|href|poster|data-src|action)\s*=\s*)(["'])\/(?!\/)/gi, '$1$2' + origin + '/')
       .replace(/url\((["']?)\/(?!\/)/gi, 'url($1' + origin + '/');
+  }
+  /* In the preview, a site picture that is not live yet is fetched from the branch the file came from. */
+  function branchFallbackScript() {
+    var base = branchAssetUrl('/x').replace(/\/x$/, '');
+    if (!base) { return ''; }
+    return '<script>document.addEventListener("error",function(e){var t=e.target,o=' + JSON.stringify(CFG.assetOrigin + CFG.baseurl) + ';if(t&&t.tagName==="IMG"&&!t.getAttribute("data-b")&&t.src.indexOf(o+"/")===0){t.setAttribute("data-b","1");t.src=' + JSON.stringify(base) + '+t.src.slice(o.length);}},true);<\/script>';
   }
   var previewSeq = 0;
   function renderPreview() {
@@ -1730,7 +1913,7 @@
         '<link rel="stylesheet" href="' + origin + '/assets/css/beautifuljekyll.css">' +
         /* the preview has no site menu bar, so sticky menus pin to the very top */
         '<style>body{padding-top:0}.intro-header{margin-top:1rem}html .dod{--dod-stick:0px !important}</style></head><body>' +
-        absolutize(html) + '</body></html>';
+        absolutize(html) + branchFallbackScript() + '</body></html>';
       /* Always draw into a brand-new frame. Chrome leaves a sandboxed frame blank when its
          contents are replaced after the Preview tab was hidden and shown again. */
       var oldFrame = $('#dod-ed-frame');
@@ -1797,6 +1980,7 @@
     return { html: out.join(''), adds: adds, dels: dels };
   }
   function updateReview() {
+    updatePending();
     var box = $('#dod-ed-diff');
     if (!box || !state.doc) { return; }
     if (state.text === state.loadedText) { box.innerHTML = '<p class="text-muted p-3 mb-0">No changes yet. Edit the form or the YAML, and the changes show here.</p>'; $('#dod-ed-diffsum').textContent = ''; return; }
@@ -1834,9 +2018,12 @@
       if (v.length < 6000) { url += '&value=' + v; prefilled = true; }
     } else { url = base + '/' + path; }
     window.open(url, '_blank', 'noopener');
+    var pics = referencedPending().length;
     var say = function (copied) {
-      flash('#dod-ed-ghwebmsg', prefilled ? 'GitHub opened in a new tab with the file filled in. Press Commit changes there.'
-        : (copied ? 'The YAML is copied and GitHub opened in a new tab. There: click in the file, press Ctrl+A, then Ctrl+V, then Commit changes.' : 'GitHub opened in a new tab. Press Copy the YAML here, then in GitHub press Ctrl+A, Ctrl+V and Commit changes.'), !copied && !prefilled);
+      var main = prefilled ? 'GitHub opened in a new tab with the file filled in. Press Commit changes there.'
+        : (copied ? 'The YAML is copied and GitHub opened in a new tab. There: click in the file, press Ctrl+A, then Ctrl+V, then Commit changes.' : 'GitHub opened in a new tab. Press Copy the YAML here, then in GitHub press Ctrl+A, Ctrl+V and Commit changes.');
+      if (pics) { main += ' This file also uses ' + pics + (pics === 1 ? ' new picture' : ' new pictures') + '. Add ' + (pics === 1 ? 'it' : 'them') + ' to the same branch: see Pictures to add above.'; }
+      flash('#dod-ed-ghwebmsg', main, !copied && !prefilled);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(state.text).then(function () { say(true); }, function () { say(false); }); } else { say(false); }
   }
@@ -2006,12 +2193,15 @@
     var text = state.text;
     var btn = $('#dod-ed-commit');
     btn.disabled = true;
-    var repo;
+    var repo, uploadedNow = [];
     result.innerHTML = '';
     ensureFork().then(function (r) {
       repo = r.full_name;
       return ensureBranch(repo, branch, existing);
     }).then(function () {
+      return uploadPendingImages(repo, branch);
+    }).then(function (sent) {
+      uploadedNow = sent || [];
       progress('Reading ' + path + ' on ' + repo + ' @ ' + branch + '...');
       return ghFetch('GET', '/repos/' + repo + '/contents/' + encodeURI(path) + '?ref=' + encodeURIComponent(branch)).catch(function (e) { if (e.status === 404) { return null; } throw e; });
     }).then(function (cur) {
@@ -2038,6 +2228,8 @@
       state.source = { key: state.key, repo: repo, branch: branch, sha: put.content.sha, kind: 'github' };
       state.loadedText = text;
       LS.del(draftKey());
+      uploadedNow.forEach(function (p) { pendingDone(p, repo, branch); });
+      updatePending();
       $('#dod-ed-repo').value = repo;
       $('#dod-ed-branch').value = branch;
       refreshText();
@@ -2158,6 +2350,7 @@
 
   /* ================= Wire up ================= */
   function init() {
+    pendingLoad().then(function () { if (state.doc && Object.keys(state.pending).length) { buildForm(); runValidation(); updatePending(); } });
     fillPicker('');
     $('#dod-ed-repo').value = CFG.upstream;
     $('#dod-ed-branch').value = CFG.upstreamBranch;

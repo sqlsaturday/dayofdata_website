@@ -23,7 +23,7 @@ registrationurl: https://luma.com/dderb4rd
 capacity: 100
 googlemapurl: 
 
-scheduleurl: https://sessionize.com/api/v2/bfj5biwx/view/GridSmart
+scheduleurl: https://sessionize.com/api/v2/eps6tyw4/view/GridSmart
 scheduletimezone: Peru Standard Time UTC -5
 schedulehtml: 
 
@@ -32,7 +32,7 @@ eventcountdown: false
 countdownscript:
  
 speakertext: The call for speakers is open until 5 Dec 2026. 
-speakerlisturl: 
+speakerlisturl: https://sessionize.com/api/v2/eps6tyw4/view/SpeakerWall
 callforspeakersurl: https://sessionize.com/dayofdatalima2026/
 callforspeakers:  true
 callforspeakersenddate: 2026-12-05

@@ -44,7 +44,26 @@ printscheduleurl:
 scheduleheight : 3500
 scheduletimezone: Eastern Daylight Savings time UTC -5
 lunchcost: $15 (optional)
-eventhotel:
+eventhotel: |
+    <div>We've saved you a room!</div>
+    <div>
+    </div>
+    <div>Day of Data, Jacksonville's 19th annual data conference, runs May 14th and 15th, 2027. We've set aside a block of King and Queen rooms at a group discount for the nights of May 13th through May 16th.</div>
+    <div>
+    </div>
+    <div>Please choose your stay dates and book using the group rate below. Please note that the discount covers May 13th through 16th, so keep your nights within that window.</div>
+    <div>
+    </div>
+    <div><b>Please reserve BEFORE May 1st, 2027!&nbsp;</b></div>
+    <div><b>
+    </b></div>
+    <div><b><a href="https://bit.ly/dodhotel2027" target="_blank" rel="noopener noreferrer">https://bit.ly/dodhotel2027</a></b></div>
+    <div>
+    </div>
+    <div>Having trouble with your reservation? Email me at jeff@jefftaylor.io, and I'll help you get it sorted out.</div>
+    <div>
+    </div>
+    <div>See you in May!</div>
 eventcountdown: true
 
 countdownscript:

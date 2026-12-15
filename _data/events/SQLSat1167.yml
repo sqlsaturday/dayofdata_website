@@ -13,7 +13,7 @@ eventlocation: |
     125 Milton Avenue<br/>
     Alpharetta, GA 30009
 eventlocationurl:
-officialwebsite:
+officialwebsite: https://dayofdata.org/2027-03-13-dayofdata1167/
 registrationurl:
 capacity: 425
 googlemapurl: https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13218.875349195547!2d-84.2992935!3d34.0767211!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x18e450a972d9c243!2sInnovation%20Academy!5e0!3m2!1sen!2sus!4v1666817573547!5m2!1sen!2sus
@@ -31,8 +31,11 @@ speakertext: The call for speakers is not open as yet.  Please submit your sessi
 speakerlisturl:
 callforspeakersurl:
 callforspeakers: false
-callforspeakersenddate: 31 Jan 2027
+callforspeakersenddate: 24 Jan 2027
 organizers:
+  - name: Organizing Committee
+    email: events@atldata.org
+    url: http://atldata.org
   - name: Rob Volk
     twitter: sql_r
     email:
@@ -86,9 +89,9 @@ social:
   tiktok:
   pinterest:
   bluesky:
-  whatsapp: https://chat.whatsapp.com/LlC5hlIKXiB3hc4q1vUkFL
+  whatsapp: 
 optInGlobalSponsor: 1
-sponsorscontacturl:
+sponsorscontacturl: 
 sponsors:
 sponsorplan: |
     <h1>Sponsorship Opportunities(may change)</h1>

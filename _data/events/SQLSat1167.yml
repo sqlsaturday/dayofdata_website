@@ -94,10 +94,10 @@ optInGlobalSponsor: 1
 sponsorscontacturl: 
 sponsors:
 sponsorplan: |
-<h1>Sponsorship Opportunities</h1>
-<p>We have a number of sponsorship opportunities available. You can see a list of the plans and benefits below:</p>
+    <h1>Sponsorship Opportunities</h1>
+    <p>We have a number of sponsorship opportunities available. You can see a list of the plans and benefits below:</p>
 
-<table>
+    <table>
     <tbody>
     <tr>
         <td><b>Description</b></td>
@@ -196,8 +196,8 @@ sponsorplan: |
         <td style="text-align: center;"><b>$50</b></td>
     </tr>
     </tbody>
-</table>
-<p>This event will be a great opportunity for you to reach out to potential customers at a very nominal cost and help us run this free event successfully.</p>
-<p>Please contact us at <a href="mailto:sponsors@atldata.org">sponsors@atldata.org</a> if you would like to sponsor Day of Data Atlanta 2027. We greatly appreciate your support.</p>
+    </table>
+    <p>This event will be a great opportunity for you to reach out to potential customers at a very nominal cost and help us run this free event successfully.</p>
+    <p>Please contact us at <a href="mailto:sponsors@atldata.org">sponsors@atldata.org</a> if you would like to sponsor Day of Data Atlanta 2027. We greatly appreciate your support.</p>
 parkingdesc: School parking lot is available&nbsp;
 eventnumber: "1167"

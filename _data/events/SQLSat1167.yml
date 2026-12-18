@@ -27,10 +27,10 @@ eventhotel: |
     </p> 
 eventcountdown: true
 countdownscript: <script src="https://cdn.logwork.com/widget/countdown.js"></script><a href="https://logwork.com/countdown-7jn8" class="countdown-timer" data-style="columns" data-timezone="America/New_York" data-date="2027-03-13 08:00">Countdown</a>
-speakertext: The call for speakers is not open as yet.  Please submit your session
+speakertext: The call for speakers is open.  Please use the sessionize link below to submit your session(s). If you have questions, please e-mail <a href="mailto:speakers@atldata.org">speakers@atldata.org</a>.
 speakerlisturl:
-callforspeakersurl:
-callforspeakers: false
+callforspeakersurl: https://sessionize.com/day-of-data-atlanta-2027/
+callforspeakers: true
 callforspeakersenddate: 24 Jan 2027
 organizers:
   - name: Organizing Committee

@@ -59,6 +59,8 @@ These are the Day of Data events that are currently scheduled. If you would like
 
 The following dates are tentative for these cities, but they have asked to reserve the date.
 
+- No current reservations for dates
+
 Please contact the local organizers for these areas if you have questions or concerns.
 
 You can see completed events on the [Past Events](past) page.
